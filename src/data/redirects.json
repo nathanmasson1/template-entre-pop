@@ -1,0 +1,98 @@
+[
+  {
+    "id": "legacy_claudia_raia_mae",
+    "from": "/famosos/2019/03/claudia-raia-homenageia-a-mae-morta-na-ultima-semana-voe-para-a-luz/",
+    "to": "/claudia-raia-homenageia-a-mae-apos-sua-morte-voe-para-a-luz/",
+    "type": 301,
+    "enabled": true,
+    "note": "Migração do artigo antigo da Entre Pop"
+  },
+  {
+    "id": "legacy_globo_politica",
+    "from": "/tv/2018/06/globo-proibe-jornalistas-de-falarem-sobre-politica/",
+    "to": "/globo-proibe-jornalistas-de-comentarem-sobre-politica/",
+    "type": 301,
+    "enabled": true,
+    "note": "Migração do artigo antigo da Entre Pop"
+  },
+  {
+    "id": "legacy_marina_ruy_barbosa",
+    "from": "/famosos/2019/02/marina-ruy-barbosa-ganha-declaracao-do-marido-apos-escandalo-com-jose-loreto/",
+    "to": "/marina-ruy-barbosa-recebe-declaracao-do-marido-apos-polemica-com-jose-loreto/",
+    "type": 301,
+    "enabled": true,
+    "note": "Migração do artigo antigo da Entre Pop"
+  },
+  {
+    "id": "legacy_joao_guilherme_poliana",
+    "from": "/novelas/2019/10/joao-guilherme-avila-revela-se-continua-em-as-aventuras-de-poliana-do-sbt/",
+    "to": "/joao-guilherme-avila-revela-se-continua-em-as-aventuras-de-poliana/",
+    "type": 301,
+    "enabled": true,
+    "note": "Migração do artigo antigo da Entre Pop"
+  },
+  {
+    "id": "legacy_barbie_berlim",
+    "from": "/famosos/2018/06/com-seios-que-pesam-2-kg-barbie-de-berlim-ja-gastou-mais-de-r-200-mil-em-plasticas/",
+    "to": "/barbie-de-berlim-ja-investiu-mais-de-r-200-mil-em-cirurgias-plasticas/",
+    "type": 301,
+    "enabled": true,
+    "note": "Migração do artigo antigo da Entre Pop"
+  },
+  {
+    "id": "legacy_neymar_bruna",
+    "from": "/famosos/2018/07/neymar-organiza-festao-de-aniversario-para-bruna-marquezine/",
+    "to": "/neymar-organiza-festa-de-aniversario-para-bruna-marquezine/",
+    "type": 301,
+    "enabled": true,
+    "note": "Migração do artigo antigo da Entre Pop"
+  },
+  {
+    "id": "legacy_roberto_carlos_avo_amp",
+    "from": "/famosos/2018/12/roberto-carlos-e-um-avo-babao-conta-dudu-braga/amp/",
+    "to": "/roberto-carlos-e-um-avo-dedicado-revela-dudu-braga/",
+    "type": 301,
+    "enabled": true,
+    "note": "Migração do artigo antigo da Entre Pop"
+  },
+  {
+    "id": "legacy_luisa_sonza_serie",
+    "from": "/famosos/2018/06/luisa-sonza-mulher-de-whindersson-nunes-e-criticada-apos-atuacao-em-serie-de-humor/",
+    "to": "/luisa-sonza-e-criticada-apos-atuacao-em-serie-de-humor/",
+    "type": 301,
+    "enabled": true,
+    "note": "Migração do artigo antigo da Entre Pop"
+  },
+  {
+    "id": "legacy_madonna_vogue_italia",
+    "from": "/famosos/2018/07/vogue-italia-celebra-aniversario-de-60-anos-de-madonna/",
+    "to": "/vogue-italia-celebra-os-60-anos-de-madonna-com-edicao-especial/",
+    "type": 301,
+    "enabled": true,
+    "note": "Migração do artigo antigo da Entre Pop"
+  },
+  {
+    "id": "legacy_violencia_domestica_bom_sucesso",
+    "from": "/novelas/2019/08/violencia-domestica-ganha-destaque-em-bom-sucesso/",
+    "to": "/violencia-domestica-ganha-destaque-na-novela-bom-sucesso/",
+    "type": 301,
+    "enabled": true,
+    "note": "Migração do artigo antigo da Entre Pop"
+  },
+  {
+    "id": "legacy_influencers_brasil",
+    "from": "/famosos/2019/01/confira-lista-dos-influencers-digitais-mais-poderosos-do-brasil/",
+    "to": "/confira-a-lista-dos-influenciadores-digitais-mais-poderosos-do-brasil/",
+    "type": 301,
+    "enabled": true,
+    "note": "Migração do artigo antigo da Entre Pop"
+  },
+  {
+    "id": "legacy_ellen_rocche",
+    "from": "/famosos/2018/09/ellen-rocche-descarta-rotulo-de-simbolo-sexual-nunca-me-vi-sexy/",
+    "to": "/ellen-rocche-rejeita-rotulo-de-simbolo-sexual-nunca-me-vi-sexy/",
+    "type": 301,
+    "enabled": true,
+    "note": "Migração do artigo antigo da Entre Pop"
+  }
+]

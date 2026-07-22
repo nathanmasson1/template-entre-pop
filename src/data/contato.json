@@ -1,0 +1,58 @@
+{
+  "seo": {
+    "title": "Contato",
+    "description": "Fale com a redação da Entre Pop e envie pautas, correções ou projetos culturais.",
+    "image": "/images/entrepop/clubes-leitura-fantasia.png"
+  },
+  "hero": {
+    "label": "A conversa continua",
+    "title": "Tem uma história pop?",
+    "titleAccent": "A gente quer ouvir",
+    "subtitle": "Sugestões de pauta, correções, eventos, lançamentos e projetos de fãs são bem-vindos."
+  },
+  "methods": [
+    {
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z\"/><polyline points=\"22,6 12,13 2,6\"/></svg>",
+      "title": "E-mail da redação",
+      "detail": "redacao@entrepop.com.br",
+      "description": "Para pautas, correções, entrevistas, eventos e propostas de parceria."
+    },
+    {
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20\"/><path d=\"M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z\"/></svg>",
+      "title": "Mostre o seu universo",
+      "detail": "conte o que está acontecendo",
+      "description": "Inclua local, data, contexto, imagens autorizadas e uma forma segura de contato."
+    }
+  ],
+  "form": {
+    "title": "Entre em contato",
+    "subtitle": "Conte o essencial para encaminharmos sua mensagem à pessoa certa.",
+    "nameLabel": "Nome",
+    "namePlaceholder": "Seu nome",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "seu@email.com",
+    "subjectLabel": "Assunto",
+    "subjectPlaceholder": "Escolha um assunto",
+    "subjects": [
+      { "value": "pauta", "label": "Sugestão de pauta" },
+      { "value": "correcao", "label": "Correção de informação" },
+      { "value": "evento", "label": "Evento ou lançamento" },
+      { "value": "parceria", "label": "Proposta de parceria" },
+      { "value": "direitos", "label": "Direitos autorais" },
+      { "value": "outro", "label": "Outro assunto" }
+    ],
+    "messageLabel": "Mensagem",
+    "messagePlaceholder": "Conte a história, explique por que ela importa e informe como podemos falar com você...",
+    "submitText": "Enviar mensagem",
+    "successText": "Mensagem enviada com sucesso!"
+  },
+  "faq": {
+    "title": "Antes de enviar",
+    "items": [
+      { "q": "Posso sugerir uma pauta sobre um projeto de fã?", "a": "Sim. Envie contexto, links públicos, local, data e o contato de uma pessoa responsável pelo projeto." },
+      { "q": "Como peço uma correção?", "a": "Informe o link, o trecho que precisa de revisão e a fonte que sustenta a correção. A redação fará a análise." },
+      { "q": "A Entre Pop recebe materiais de assessoria?", "a": "Sim. Releases ajudam na triagem, mas não garantem publicação e sempre passam por avaliação editorial." },
+      { "q": "Como a publicidade é identificada?", "a": "Conteúdos patrocinados e parcerias comerciais recebem sinalização clara e não se confundem com reportagens independentes." }
+    ]
+  }
+}

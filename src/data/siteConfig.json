@@ -1,0 +1,46 @@
+{
+  "name": "Entre Pop",
+  "description": "Cultura pop sem distância: famosos, universo geek, cinema, séries, entretenimento, vida, estilo e saúde.",
+  "url": "https://entrepop.com.br/",
+  "author": "Camila Nogueira",
+  "language": "pt-BR",
+  "logo": "/images/entrepop/logo-entre-pop.png",
+  "footerLogo": "/images/entrepop/logo-entre-pop-light.png",
+  "favicon": "/favicon.svg",
+  "logoMark": "EP",
+  "ctaText": "Mande a pauta",
+  "ctaHref": "/contato/",
+  "theme": {
+    "primary": "#6d28d9",
+    "accent": "#ff3d9a",
+    "font": "inter",
+    "dark": "#120b24"
+  },
+  "social": {
+    "instagram": "",
+    "twitter": "",
+    "facebook": "",
+    "youtube": ""
+  },
+  "contact": {
+    "email": "redacao@entrepop.com.br",
+    "phone": "",
+    "address": "Brasil",
+    "name": "Redação Entre Pop"
+  },
+  "legal": {
+    "terms_last_updated": "21 de julho de 2026",
+    "privacy_last_updated": "21 de julho de 2026"
+  },
+  "phone": "",
+  "address": "Brasil",
+  "ai": { "openaiKey": "" },
+  "footer": {
+    "copyright": "© 2026 Entre Pop",
+    "description": "A conversa mais colorida da cultura pop."
+  },
+  "seo": {
+    "title": "Entre Pop",
+    "description": "Notícias e histórias sobre famosos, cultura geek, cinema, filmes, séries, entretenimento, vida, estilo e saúde."
+  }
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Famosos",
+    "slug": "famosos",
+    "description": "Entrevistas, carreiras e os assuntos que movimentam o universo das celebridades."
+  },
+  {
+    "name": "Geek",
+    "slug": "geek",
+    "description": "Games, quadrinhos, tecnologia, fantasia e as comunidades que transformam paixões em cultura."
+  },
+  {
+    "name": "Cinema",
+    "slug": "cinema",
+    "description": "Estreias, bastidores, linguagem audiovisual e histórias para ver na tela grande."
+  },
+  {
+    "name": "Séries",
+    "slug": "series",
+    "description": "Produções para maratonar, personagens inesquecíveis e conversas episódio a episódio."
+  },
+  {
+    "name": "Entretenimento",
+    "slug": "entretenimento",
+    "description": "Música, televisão, realities, festivais e tudo o que vira assunto."
+  },
+  {
+    "name": "Vida",
+    "slug": "vida",
+    "description": "Comportamento, relações e ideias para viver o cotidiano com mais leveza."
+  },
+  {
+    "name": "Estilo",
+    "slug": "estilo",
+    "description": "Moda, beleza, identidade e tendências que saem das telas para as ruas."
+  },
+  {
+    "name": "Saúde",
+    "slug": "saude",
+    "description": "Bem-estar, autocuidado e informação responsável para uma rotina equilibrada."
+  },
+  {
+    "name": "Blog",
+    "slug": "blog",
+    "description": ""
+  }
+]

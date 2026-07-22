@@ -1,0 +1,109 @@
+---
+import { readData } from '../lib/readData';
+import { withInternalTrailingSlash } from '../lib/urls';
+
+const site = readData('siteConfig.json') || {};
+const menu = readData('menu.json') || {};
+const navLinks = (menu.items || []).map((link: any) => ({ ...link, href: withInternalTrailingSlash(link.href) }));
+const currentPath = Astro.url.pathname;
+const siteLogo = site.logo || '';
+const today = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' }).format(new Date());
+---
+
+<header class="navbar" id="navbar">
+  <div class="pulse-bar">
+    <div class="container pulse-inner">
+      <span class="pulse-live"><i aria-hidden="true"></i> Entre agora</span>
+      <span class="pulse-text">Cinema, séries, famosos e tudo o que virou conversa</span>
+      <time>{today}</time>
+    </div>
+  </div>
+
+  <div class="brand-row">
+    <div class="container brand-inner">
+      <a href="/" class="brand" aria-label={site.name || 'Entre Pop'}>
+        {siteLogo ? <img src={siteLogo} alt={site.name || 'Entre Pop'} class="brand-image" /> : <><span class="brand-entre">Entre</span><span class="brand-pop">Pop</span></>}
+      </a>
+      <p class="brand-tagline">Cultura para quem<br /><strong>vive a conversa.</strong></p>
+      <div class="brand-actions">
+        <a href="/sobre/">Quem somos</a>
+        <a href="/contato/" class="pitch-link">Mande a pauta <span aria-hidden="true">↗</span></a>
+      </div>
+      <button class="navbar-toggle" id="navToggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="navbar-nav" id="navMenu" aria-label="Menu principal">
+    <div class="container nav-inner">
+      <ul class="navbar-links">
+        {navLinks.map((link: any) => {
+          const isActive = link.href === '/' ? currentPath === '/' : currentPath.startsWith(link.href);
+          return <li><a href={link.href} class:list={['navbar-link', { active: isActive }]}>{link.label}</a></li>;
+        })}
+      </ul>
+      <a href="/blog/" class="latest-link">Todas as matérias <span aria-hidden="true">→</span></a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .navbar { background: #fff; box-shadow: 0 10px 35px rgba(18,11,36,.12); left: 0; position: fixed; top: 5px; width: 100%; z-index: 1000; }
+  .pulse-bar { background: var(--color-bg-dark); color: #fff; }
+  .pulse-inner { align-items: center; display: grid; font-family: var(--font-mono); font-size: .6rem; grid-template-columns: auto 1fr auto; letter-spacing: .06em; min-height: 27px; text-transform: uppercase; }
+  .pulse-live { align-items: center; color: var(--color-warm); display: flex; font-weight: 700; gap: .45rem; }
+  .pulse-live i { animation: pulse 1.8s infinite; background: var(--color-accent); border-radius: 50%; height: 7px; width: 7px; }
+  .pulse-text { color: rgba(255,255,255,.58); justify-self: center; }
+  .pulse-inner time { color: rgba(255,255,255,.46); text-transform: capitalize; }
+  .brand-row { background: #fff; }
+  .brand-inner { align-items: center; display: grid; grid-template-columns: auto 1fr auto; min-height: 60px; }
+  .brand { align-items: center; color: var(--color-bg-dark); display: inline-flex; font-family: var(--font-display); font-size: 2rem; letter-spacing: -.08em; line-height: 1; text-transform: uppercase; }
+  .brand:hover { color: var(--color-bg-dark); }
+  .brand-image { height: 44px; max-width: min(280px, 47vw); object-fit: contain; width: auto; }
+  .brand-entre { color: var(--color-primary); }
+  .brand-pop { background: var(--color-accent); border-radius: 7px; color: #fff; display: inline-block; letter-spacing: -.06em; margin-left: .18rem; padding: .18rem .34rem .13rem; transform: rotate(-3deg); }
+  .brand-tagline { border-left: 1px solid var(--color-border); color: var(--color-text-muted); font-size: .6rem; letter-spacing: .04em; line-height: 1.35; margin-left: 1rem; padding-left: 1rem; text-transform: uppercase; }
+  .brand-tagline strong { color: var(--color-text); }
+  .brand-actions { align-items: center; display: flex; gap: 1.4rem; }
+  .brand-actions a { color: var(--color-text-secondary); font-size: .65rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .brand-actions .pitch-link { background: var(--color-warm); border-radius: var(--radius-full); color: var(--color-bg-dark); padding: .62rem .9rem; }
+  .brand-actions .pitch-link:hover { transform: rotate(-1deg); }
+  .navbar-nav { background: var(--color-primary); }
+  .nav-inner { align-items: center; display: flex; min-height: 32px; }
+  .navbar-links { align-items: center; display: flex; flex: 1; gap: .1rem; overflow-x: auto; scrollbar-width: none; }
+  .navbar-links::-webkit-scrollbar { display: none; }
+  .navbar-link { color: rgba(255,255,255,.8); display: block; font-size: .65rem; font-weight: 800; letter-spacing: .05em; padding: .48rem .72rem; text-transform: uppercase; white-space: nowrap; }
+  .navbar-link:hover, .navbar-link.active { background: var(--color-warm); border-radius: var(--radius-full); color: var(--color-bg-dark); }
+  .latest-link { color: #fff; font-size: .61rem; font-weight: 900; letter-spacing: .06em; margin-left: 1rem; text-transform: uppercase; white-space: nowrap; }
+  .latest-link span { color: var(--color-warm); }
+  .navbar-toggle { background: transparent; border: 0; cursor: pointer; display: none; justify-self: end; padding: .5rem; }
+  .navbar-toggle span { background: var(--color-bg-dark); border-radius: 3px; display: block; height: 3px; margin: 4px 0; transition: transform var(--transition-fast), opacity var(--transition-fast); width: 25px; }
+  .navbar-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .navbar-toggle.active span:nth-child(2) { opacity: 0; }
+  .navbar-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,61,154,.5); } 50% { box-shadow: 0 0 0 5px rgba(255,61,154,0); } }
+  @media (max-width: 1080px) { .navbar-link { padding-inline: .55rem; } .latest-link { display: none; } }
+  @media (max-width: 780px) {
+    .pulse-bar, .brand-tagline, .brand-actions { display: none; }
+    .brand-inner { display: flex; justify-content: space-between; min-height: 69px; }
+    .brand { font-size: 1.75rem; }
+    .brand-image { height: 40px; max-width: 230px; }
+    .navbar-toggle { display: block; }
+    .navbar-nav { background: var(--color-bg-dark); box-shadow: var(--shadow-lg); left: 0; opacity: 0; padding: 1rem; position: fixed; top: 74px; transform: translateY(-110%); transition: all var(--transition-base); visibility: hidden; width: 100%; }
+    .navbar-nav.open { opacity: 1; transform: translateY(0); visibility: visible; }
+    .nav-inner { display: block; padding: 0; }
+    .navbar-links { align-items: stretch; display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+    .navbar-link { background: rgba(255,255,255,.06); border-radius: 12px; font-size: .75rem; padding: .9rem; }
+  }
+</style>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('navMenu');
+  navToggle?.addEventListener('click', () => {
+    navToggle.classList.toggle('active');
+    navMenu?.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(navToggle.getAttribute('aria-expanded') !== 'true'));
+  });
+</script>

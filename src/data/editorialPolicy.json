@@ -1,0 +1,33 @@
+{
+  "title": "Política Editorial",
+  "intro": "O Entre Pop (https://entrepop.com.br/) é um portal brasileiro de notícias e análises sobre famosos, cultura geek, cinema, séries, entretenimento, vida, estilo e saúde.",
+  "content": [
+    {
+      "title": "1. Independência editorial",
+      "paragraphs": [
+        "Nossa cobertura é orientada pela relevância pública, pela qualidade das informações e pela responsabilidade com fatos, fontes e leitores.",
+        "O portal está sob responsabilidade editorial de Camila Nogueira."
+      ],
+      "items": [
+        "Diferenciamos notícia, análise, opinião e publicidade.",
+        "Relações comerciais não determinam conclusões editoriais.",
+        "Conteúdos patrocinados e parcerias são identificados com clareza."
+      ]
+    },
+    {
+      "title": "2. Apuração e publicação",
+      "paragraphs": [
+        "Buscamos fontes confiáveis, contexto suficiente e linguagem precisa. Informações sensíveis recebem atenção adicional antes da publicação.",
+        "Títulos e imagens devem representar o conteúdo sem sensacionalismo ou distorção."
+      ]
+    },
+    {
+      "title": "3. Correções e contato",
+      "paragraphs": [
+        "Corrigimos erros factuais de forma transparente e atualizamos conteúdos quando surgem informações relevantes.",
+        "Responsável editorial: Camila Nogueira",
+        "E-mail: redacao@entrepop.com.br"
+      ]
+    }
+  ]
+}

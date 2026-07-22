@@ -1,0 +1,110 @@
+---
+import { withInternalTrailingSlash } from '../lib/urls';
+
+interface Props { data?: any; }
+const d = Astro.props.data || {};
+const ctaPrimary = d.ctaPrimary || { text: 'Ler a matéria', href: '/blog/' };
+const ctaSecondary = d.ctaSecondary || { text: 'Explorar notícias', href: '/blog/' };
+const featured = d.featured || [];
+const stats = d.stats || [];
+---
+
+<section class="hero">
+  <div class="hero-main">
+    <div class="hero-orb orb-one" aria-hidden="true"></div>
+    <div class="hero-orb orb-two" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy animate-on-scroll">
+        <span class="hero-badge"><i aria-hidden="true"></i>{d.badge}</span>
+        <h1>{d.title}</h1>
+        <p>{d.subtitle}</p>
+        <div class="hero-actions">
+          <a href={withInternalTrailingSlash(ctaPrimary.href)} class="btn btn-primary">{ctaPrimary.text}<span aria-hidden="true">→</span></a>
+          <a href={withInternalTrailingSlash(ctaSecondary.href)} class="hero-more">{ctaSecondary.text}<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <a href={withInternalTrailingSlash(ctaPrimary.href)} class="hero-feature animate-on-scroll">
+        <div class="feature-image">
+          <img src={d.image} alt={d.imageAlt || d.headline} />
+          <span class="feature-category">{d.category || 'Entre Pop'}</span>
+        </div>
+        <div class="feature-caption">
+          <span>Reportagem especial</span>
+          <h2>{d.headline || 'A história por trás do assunto que todo mundo comenta'}</h2>
+          <b aria-hidden="true">↗</b>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="pop-ticker" aria-label="Assuntos da Entre Pop">
+    <div><span>Famosos</span><i>✦</i><span>Geek</span><i>✦</i><span>Cinema</span><i>✦</i><span>Séries</span><i>✦</i><span>Estilo</span><i>✦</i><span>Saúde</span><i>✦</i></div>
+  </div>
+
+  <div class="container now-grid animate-on-scroll">
+    <div class="now-heading"><span>Agora na Entre Pop</span><strong>{String(featured.length).padStart(2, '0')}</strong></div>
+    {featured.map((item: any, index: number) => (
+      <a href={withInternalTrailingSlash(item.href || '/blog/')} class="now-card">
+        <span class="now-index">{String(index + 1).padStart(2, '0')}</span>
+        <div><small>{item.tag}</small><h3>{item.title}</h3></div>
+        <b aria-hidden="true">→</b>
+      </a>
+    ))}
+  </div>
+
+  <div class="container hero-stats animate-on-scroll">
+    {stats.map((stat: any) => <div><strong>{stat.number}</strong><span>{stat.label}</span></div>)}
+  </div>
+</section>
+
+<style>
+  .hero { background: #fff; padding-top: var(--navbar-height); }
+  .hero-main { background: var(--color-bg-dark); color: #fff; overflow: hidden; padding: 4.6rem 0 4rem; position: relative; }
+  .hero-main::after { background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px); background-size: 22px 22px; content: ''; inset: 0; opacity: .35; pointer-events: none; position: absolute; }
+  .hero-orb { border-radius: 50%; filter: blur(2px); opacity: .8; position: absolute; }
+  .orb-one { background: var(--color-primary); height: 390px; left: -190px; top: -140px; width: 390px; }
+  .orb-two { background: var(--color-accent); bottom: -230px; height: 440px; right: 21%; width: 440px; }
+  .hero-grid { align-items: center; display: grid; gap: 4.5rem; grid-template-columns: .82fr 1.18fr; position: relative; z-index: 1; }
+  .hero-copy { color: #fff; }
+  .hero-badge { align-items: center; color: var(--color-warm); display: inline-flex; font-family: var(--font-mono); font-size: .68rem; font-weight: 700; gap: .6rem; letter-spacing: .12em; margin-bottom: 1.25rem; text-transform: uppercase; }
+  .hero-badge i { background: var(--color-accent); border-radius: 50%; height: 9px; width: 9px; }
+  .hero-copy h1 { color: #fff; font-family: var(--font-display); font-size: clamp(4rem, 7.2vw, 7.8rem); letter-spacing: -.075em; line-height: .82; max-width: 7.8ch; text-transform: uppercase; }
+  .hero-copy > p { color: rgba(255,255,255,.7); font-size: 1.02rem; line-height: 1.7; margin: 1.6rem 0; max-width: 480px; }
+  .hero-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 1.2rem; }
+  .hero-more { color: #fff; font-size: .7rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+  .hero-more:hover { color: var(--color-warm); }
+  .hero-more span { color: var(--color-accent); }
+  .hero-feature { background: #fff; border-radius: 26px; box-shadow: 26px 26px 0 rgba(109,40,217,.48); color: var(--color-text); display: block; overflow: hidden; transform: rotate(1deg); transition: transform var(--transition-base), box-shadow var(--transition-base); }
+  .hero-feature:hover { box-shadow: 18px 18px 0 rgba(255,61,154,.58); color: var(--color-text); transform: rotate(0) translateY(-5px); }
+  .feature-image { aspect-ratio: 16 / 9; overflow: hidden; position: relative; }
+  .feature-image::after { background: linear-gradient(180deg, transparent 55%, rgba(18,11,36,.55)); content: ''; inset: 0; position: absolute; }
+  .feature-image img { height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out-expo); width: 100%; }
+  .hero-feature:hover img { transform: scale(1.04); }
+  .feature-category { background: var(--color-warm); border-radius: var(--radius-full); bottom: 1rem; color: var(--color-bg-dark); font-size: .64rem; font-weight: 900; left: 1rem; letter-spacing: .1em; padding: .5rem .8rem; position: absolute; text-transform: uppercase; z-index: 1; }
+  .feature-caption { align-items: center; display: grid; gap: .9rem; grid-template-columns: 1fr auto; padding: 1.25rem 1.45rem 1.5rem; }
+  .feature-caption span { color: var(--color-primary); font-size: .62rem; font-weight: 900; grid-column: 1 / -1; letter-spacing: .1em; text-transform: uppercase; }
+  .feature-caption h2 { font-size: clamp(1.45rem, 2vw, 2.25rem); line-height: 1.04; }
+  .feature-caption b { color: var(--color-accent); font-size: 1.7rem; }
+  .pop-ticker { background: var(--color-warm); color: var(--color-bg-dark); overflow: hidden; }
+  .pop-ticker > div { align-items: center; display: flex; font-family: var(--font-display); font-size: 1rem; gap: 1.25rem; justify-content: center; letter-spacing: -.02em; min-width: max-content; padding: .7rem 1rem; text-transform: uppercase; }
+  .pop-ticker i { color: var(--color-accent); font-style: normal; }
+  .now-grid { display: grid; grid-template-columns: .58fr repeat(3, 1fr); padding-top: 2rem; }
+  .now-heading { align-items: flex-start; border-right: 1px solid var(--color-border); display: flex; flex-direction: column; justify-content: space-between; padding: 1.15rem 1.5rem 1.15rem 0; }
+  .now-heading span { font-family: var(--font-display); font-size: 1.15rem; line-height: 1; text-transform: uppercase; }
+  .now-heading strong { color: var(--color-primary-lighter); font-family: var(--font-display); font-size: 2.6rem; line-height: 1; }
+  .now-card { align-items: start; border-right: 1px solid var(--color-border); color: var(--color-text); display: grid; gap: .8rem; grid-template-columns: auto 1fr auto; min-height: 150px; padding: 1.15rem 1.25rem; }
+  .now-card:hover { background: var(--color-primary-surface); color: var(--color-text); }
+  .now-index { color: var(--color-text-faint); font-family: var(--font-mono); font-size: .62rem; }
+  .now-card small { color: var(--color-accent); display: block; font-size: .62rem; font-weight: 900; letter-spacing: .1em; margin-bottom: .45rem; text-transform: uppercase; }
+  .now-card h3 { font-size: 1.05rem; line-height: 1.2; }
+  .now-card b { color: var(--color-primary); }
+  .hero-stats { border-bottom: 1px solid var(--color-border); border-top: 1px solid var(--color-border); display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 2rem; }
+  .hero-stats > div { align-items: center; display: grid; gap: .45rem; grid-template-columns: auto 1fr; padding: 1.1rem 1.7rem; }
+  .hero-stats > div + div { border-left: 1px solid var(--color-border); }
+  .hero-stats strong { color: var(--color-primary); font-family: var(--font-heading); font-size: 1rem; font-weight: 900; }
+  .hero-stats span { color: var(--color-text-muted); font-size: .68rem; line-height: 1.4; }
+  @media (min-width: 1500px) { .hero-copy h1 { font-size: 6.2rem; max-width: 8.5ch; } }
+  @media (max-width: 1000px) { .hero-grid { gap: 3rem; grid-template-columns: 1fr; } .hero-copy h1 { max-width: 9ch; } .now-grid { grid-template-columns: 1fr; } .now-heading { border-bottom: 1px solid var(--color-border); border-right: 0; flex-direction: row; } .now-card { border-bottom: 1px solid var(--color-border); border-right: 0; min-height: auto; } }
+  @media (max-width: 700px) { .hero-main { padding: 3rem 0 3.5rem; } .hero-copy h1 { font-size: clamp(3.7rem, 18vw, 5.5rem); } .hero-feature { border-radius: 18px; box-shadow: 12px 12px 0 rgba(109,40,217,.48); } .feature-caption { padding: 1rem; } .hero-stats { grid-template-columns: 1fr; } .hero-stats > div + div { border-left: 0; border-top: 1px solid var(--color-border); } }
+</style>

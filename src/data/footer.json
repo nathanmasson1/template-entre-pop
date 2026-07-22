@@ -1,0 +1,40 @@
+{
+  "cta": {
+    "title": "Tem assunto novo no ar.",
+    "titleAccent": "Vem entrar nessa conversa.",
+    "text": "Descubra as histórias, tendências e personagens que estão movimentando a cultura pop."
+  },
+  "about": "A Entre Pop é uma revista digital brasileira sobre famosos, cultura geek, cinema, séries, entretenimento, vida, estilo e saúde.",
+  "social": [
+    { "label": "Instagram", "href": "https://www.instagram.com/", "icon": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"/></svg>" },
+    { "label": "YouTube", "href": "https://www.youtube.com/", "icon": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M22 12s0-4-1-6c-.5-1-1.5-1.5-2.5-1.7C16.7 4 12 4 12 4s-4.7 0-6.5.3C4.5 4.5 3.5 5 3 6c-1 2-1 6-1 6s0 4 1 6c.5 1 1.5 1.5 2.5 1.7C7.3 20 12 20s4.7 0 6.5-.3C19.5 19.5 20.5 19 21 18c1-2 1-6 1-6Z\"/><path d=\"m10 9 5 3-5 3V9Z\"/></svg>" }
+  ],
+  "columns": [
+    {
+      "heading": "Editorias",
+      "links": [
+        { "href": "/famosos/", "label": "Famosos" },
+        { "href": "/geek/", "label": "Geek" },
+        { "href": "/cinema/", "label": "Cinema" },
+        { "href": "/series/", "label": "Séries" },
+        { "href": "/entretenimento/", "label": "Entretenimento" },
+        { "href": "/vida/", "label": "Vida" },
+        { "href": "/estilo/", "label": "Estilo" },
+        { "href": "/saude/", "label": "Saúde" }
+      ]
+    },
+    {
+      "heading": "Entre Pop",
+      "links": [
+        { "href": "/sobre/", "label": "Quem somos" },
+        { "href": "/contato/", "label": "Contato" },
+        { "href": "/politica-editorial/", "label": "Política Editorial" },
+        { "href": "/correcoes-e-retratacoes/", "label": "Correções" },
+        { "href": "/privacidade/", "label": "Privacidade" },
+        { "href": "/termos/", "label": "Termos de Uso" }
+      ]
+    }
+  ],
+  "copyright": "© {year} Entre Pop. Todos os direitos reservados.",
+  "disclaimer": "Conteúdo jornalístico e cultural. Informações sobre estreias, eventos e disponibilidade podem mudar."
+}

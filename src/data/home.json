@@ -1,0 +1,48 @@
+{
+  "hero": {
+    "badge": "Destaque da semana",
+    "title": "A cultura pop pulsa aqui.",
+    "subtitle": "Cinema, séries, famosos, games e tendências explicados com contexto, personalidade e zero enrolação.",
+    "ctaPrimary": { "text": "Ler a matéria", "href": "/efeitos-praticos-voltam-ao-centro-do-cinema-fantastico/" },
+    "ctaSecondary": { "text": "Explorar notícias", "href": "/blog/" },
+    "image": "/images/entrepop/efeitos-praticos-cinema.png",
+    "imageAlt": "Equipe trabalha em uma cidade em miniatura durante filmagem de ficção científica",
+    "category": "Cinema",
+    "headline": "Efeitos práticos voltam ao centro do cinema fantástico",
+    "stats": [
+      { "number": "8 editorias", "label": "para acompanhar todas as suas paixões" },
+      { "number": "Pop de verdade", "label": "com contexto e sem caça-cliques" },
+      { "number": "Todo dia", "label": "novas histórias para entrar na conversa" }
+    ],
+    "featured": [
+      { "tag": "Geek", "title": "Clubes de leitura viram ponto de encontro entre fãs de fantasia", "href": "/clubes-de-leitura-fantastica-criam-novos-espacos-de-encontro/" },
+      { "tag": "Cinema", "title": "Por que cenários reais estão reconquistando as grandes produções", "href": "/efeitos-praticos-voltam-ao-centro-do-cinema-fantastico/" },
+      { "tag": "Entre Pop", "title": "Conheça a nova redação e o nosso jeito de falar de cultura", "href": "/sobre/" }
+    ]
+  },
+  "socialProof": {},
+  "postsGrid": {
+    "label": "Acabou de entrar",
+    "title": "Notícias para maratonar",
+    "subtitle": "Reportagens originais, tendências e boas histórias para quem vive cultura pop dentro e fora das telas.",
+    "limit": 8,
+    "ctaText": "Ver todas as matérias",
+    "ctaHref": "/blog/"
+  },
+  "about": {
+    "label": "Por trás da pauta",
+    "title": "Paixão de fã,",
+    "titleAccent": "olhar de jornalista",
+    "text1": "A Entre Pop nasceu para transformar entusiasmo em conversa boa. Aqui, um lançamento não termina na data de estreia: ele abre espaço para memória, comportamento, criatividade e comunidade.",
+    "text2": "Nossa redação combina apuração, linguagem leve e responsabilidade. Sem invadir a vida privada, sem manchetes enganosas e sem tratar o leitor como algoritmo.",
+    "imagePrimary": "/images/entrepop/camila-nogueira.png",
+    "imageSecondary": "/images/entrepop/clubes-leitura-fantasia.png",
+    "ctaPrimary": { "text": "Conheça a Entre Pop", "href": "/sobre/" },
+    "ctaSecondary": { "text": "Fale com a redação", "href": "/contato/" },
+    "features": [
+      { "number": "01", "title": "Curiosidade", "description": "A gente vai além do hype para descobrir por que uma história virou assunto." },
+      { "number": "02", "title": "Respeito", "description": "Celebridades também são pessoas; informação pública não é licença para invasão." },
+      { "number": "03", "title": "Comunidade", "description": "Fãs, criadores e diferentes repertórios fazem parte da conversa." }
+    ]
+  }
+}

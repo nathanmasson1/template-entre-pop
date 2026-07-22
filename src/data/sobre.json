@@ -1,0 +1,43 @@
+{
+  "seo": {
+    "title": "Sobre a Entre Pop",
+    "description": "Conheça a equipe, os valores e o jeito Entre Pop de conversar sobre cultura.",
+    "image": "/images/entrepop/camila-nogueira.png"
+  },
+  "hero": {
+    "label": "Quem somos",
+    "title": "A cultura que diverte também",
+    "titleAccent": "explica o nosso tempo",
+    "paragraphs": [
+      "A Entre Pop é uma revista digital feita para quem sabe que uma música, uma cena ou um personagem pode dizer muito sobre o mundo ao redor.",
+      "Cobrimos famosos, cultura geek, cinema, séries, entretenimento, vida, estilo e saúde com entusiasmo de fã, responsabilidade jornalística e uma linguagem que convida para a conversa."
+    ],
+    "stats": [
+      { "number": "8", "label": "editorias conectadas" },
+      { "number": "100%", "label": "curiosidade pop" },
+      { "number": "Todo dia", "label": "uma nova descoberta" }
+    ]
+  },
+  "mission": {
+    "label": "Nosso manifesto",
+    "title": "Informar sem tirar a graça da conversa",
+    "subtitle": "A gente celebra o que ama, investiga o que merece contexto e trata pessoas e comunidades com respeito.",
+    "items": [
+      { "number": "01", "title": "Contexto", "text": "Explicamos de onde veio o assunto, por que ele importa e o que pode acontecer depois." },
+      { "number": "02", "title": "Leveza", "text": "Texto acessível não é texto raso. Informação e bom humor podem dividir a mesma página." },
+      { "number": "03", "title": "Diversidade", "text": "Repertórios, identidades e regiões diferentes ampliam a cultura e a nossa cobertura." },
+      { "number": "04", "title": "Responsabilidade", "text": "Checamos informações, sinalizamos publicidade e corrigimos erros com transparência." }
+    ]
+  },
+  "values": [
+    { "title": "Sem caça-cliques", "text": "A manchete entrega o assunto com clareza; não escondemos informação para forçar um clique." },
+    { "title": "Fama com limites", "text": "Notícia pública não autoriza invasão de privacidade, perseguição ou especulação irresponsável." },
+    { "title": "Fãs fazem cultura", "text": "O público não é plateia passiva: cria, interpreta, organiza encontros e renova histórias." }
+  ],
+  "cta": {
+    "title": "Viu uma história que combina com a Entre Pop?",
+    "text": "Envie uma pauta, apresente um projeto cultural ou conte o que está mobilizando a sua comunidade.",
+    "ctaPrimary": { "text": "Falar com a redação", "href": "/contato/" },
+    "ctaSecondary": { "text": "Ler as matérias", "href": "/blog/" }
+  }
+}

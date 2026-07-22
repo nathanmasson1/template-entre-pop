@@ -1,0 +1,69 @@
+---
+import { withInternalTrailingSlash } from '../lib/urls';
+
+interface Props { data?: any; }
+const d = Astro.props.data || {};
+const features = d.features || [];
+const ctaPrimary = d.ctaPrimary || { text: 'Conheça a Entre Pop', href: '/sobre/' };
+const ctaSecondary = d.ctaSecondary || { text: 'Fale com a redação', href: '/contato/' };
+---
+
+<section class="about section" id="sobre">
+  <div class="about-sticker" aria-hidden="true">EP!</div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-media animate-on-scroll">
+        <div class="portrait"><img src={d.imagePrimary} alt="Camila Nogueira, editora-chefe da Entre Pop" loading="lazy" /></div>
+        <div class="newsroom"><img src={d.imageSecondary} alt="Comunidade reunida em torno da cultura pop" loading="lazy" /></div>
+        <div class="editor-card"><span>Direção editorial</span><strong>Camila Nogueira</strong><p>“Cultura pop é diversão, memória e uma ótima maneira de entender o presente.”</p></div>
+      </div>
+
+      <div class="about-copy animate-on-scroll">
+        <span class="section-label">{d.label}</span>
+        <h2>{d.title}<em>{d.titleAccent}</em></h2>
+        <p>{d.text1}</p>
+        <p>{d.text2}</p>
+        <div class="about-actions">
+          <a href={withInternalTrailingSlash(ctaPrimary.href)} class="btn btn-primary">{ctaPrimary.text}<span aria-hidden="true">→</span></a>
+          <a href={withInternalTrailingSlash(ctaSecondary.href)} class="about-link">{ctaSecondary.text} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-features stagger-children animate-on-scroll">
+      {features.map((feature: any) => (
+        <article><span>{feature.number}</span><h3>{feature.title}</h3><p>{feature.description}</p></article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { background: var(--color-bg-dark); color: #fff; overflow: hidden; }
+  .about::before { background: var(--color-primary); border-radius: 50%; content: ''; filter: blur(1px); height: 560px; opacity: .48; position: absolute; right: -260px; top: -280px; width: 560px; }
+  .about-sticker { align-items: center; background: var(--color-warm); border-radius: 50%; color: var(--color-bg-dark); display: flex; font-family: var(--font-display); font-size: 2rem; height: 86px; justify-content: center; left: 2.5%; position: absolute; top: 7%; transform: rotate(-12deg); width: 86px; }
+  .about-grid { align-items: center; display: grid; gap: 5.5rem; grid-template-columns: 1.05fr .95fr; position: relative; }
+  .about-media { min-height: 600px; position: relative; }
+  .portrait { border: 8px solid #fff; border-radius: 28px; height: 500px; left: 0; overflow: hidden; position: absolute; top: 0; transform: rotate(-2deg); width: 68%; }
+  .newsroom { border: 7px solid var(--color-warm); border-radius: 22px; bottom: 0; height: 260px; overflow: hidden; position: absolute; right: 0; transform: rotate(3deg); width: 53%; }
+  .portrait img, .newsroom img { height: 100%; object-fit: cover; width: 100%; }
+  .editor-card { background: var(--color-accent); border-radius: 18px; bottom: 38px; color: #fff; left: 4%; max-width: 310px; padding: 1.2rem 1.3rem; position: absolute; transform: rotate(-2deg); z-index: 2; }
+  .editor-card span { color: var(--color-warm); font-size: .61rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  .editor-card strong { display: block; font-family: var(--font-heading); font-size: 1.3rem; margin: .25rem 0; }
+  .editor-card p { color: rgba(255,255,255,.78); font-size: .72rem; line-height: 1.5; }
+  .about-copy .section-label { color: var(--color-warm); }
+  .about-copy h2 { color: #fff; font-family: var(--font-display); font-size: clamp(3.1rem, 5.5vw, 6rem); letter-spacing: -.07em; line-height: .85; margin-bottom: 1.6rem; text-transform: uppercase; }
+  .about-copy h2 em { color: var(--color-accent); display: block; font-style: normal; }
+  .about-copy > p { color: rgba(255,255,255,.66); line-height: 1.8; margin-bottom: .9rem; max-width: 620px; }
+  .about-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 1.1rem; margin-top: 1.7rem; }
+  .about-link { color: #fff; font-size: .68rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+  .about-link:hover { color: var(--color-warm); }
+  .about-link span { color: var(--color-accent); }
+  .about-features { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); margin-top: 5rem; }
+  .about-features article { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 18px; padding: 1.5rem; }
+  .about-features span { color: var(--color-warm); font-family: var(--font-mono); font-size: .68rem; }
+  .about-features h3 { color: #fff; font-size: 1.2rem; margin: .45rem 0; text-transform: uppercase; }
+  .about-features p { color: rgba(255,255,255,.58); font-size: .76rem; line-height: 1.6; }
+  @media (max-width: 980px) { .about-grid { grid-template-columns: 1fr; } .about-media { max-width: 720px; width: 100%; } }
+  @media (max-width: 700px) { .about-sticker { display: none; } .about-media { min-height: 510px; } .portrait { height: 420px; width: 80%; } .newsroom { height: 190px; width: 53%; } .editor-card { bottom: 10px; left: 0; } .about-features { grid-template-columns: 1fr; } }
+</style>

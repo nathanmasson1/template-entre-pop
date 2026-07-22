@@ -1,0 +1,90 @@
+---
+import { readData } from '../lib/readData';
+import { withInternalTrailingSlash } from '../lib/urls';
+
+const site = readData('siteConfig.json') || {};
+const footer = readData('footer.json') || {};
+const currentYear = new Date().getFullYear();
+const social = footer.social || [];
+const columns = footer.columns || [];
+const footerLogo = site.footerLogo || site.logo || '';
+const copyright = (footer.copyright || `© {year} ${site.name}. Todos os direitos reservados.`).replace('{year}', String(currentYear));
+---
+
+<footer class="footer" id="contato">
+  <div class="footer-cta">
+    <div class="container cta-inner">
+      <div><span>Continue rolando a conversa</span><h2>{footer.cta?.title}<em>{footer.cta?.titleAccent}</em></h2><p>{footer.cta?.text}</p></div>
+      <a href="/blog/" class="btn btn-primary">Ver as matérias <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <div class="footer-main">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" aria-label="Entre Pop">
+          {footerLogo ? <img src={footerLogo} alt="Entre Pop" class="footer-logo-image" /> : <><span>Entre</span><b>Pop</b></>}
+        </a>
+        <p class="footer-domain">entrepop.com.br</p>
+        <p class="footer-about">{footer.about}</p>
+        <div class="footer-social">{social.map((item: any) => <a href={item.href} aria-label={item.label} set:html={item.icon} />)}</div>
+      </div>
+
+      <div class="footer-links-field">
+        {columns.map((column: any) => (
+          <nav aria-label={column.heading}>
+            <p class="footer-heading">{column.heading}</p>
+            <ul>{(column.links || []).map((link: any) => <li><a href={withInternalTrailingSlash(link.href)}>{link.label}</a></li>)}</ul>
+          </nav>
+        ))}
+      </div>
+
+      <aside class="footer-editor">
+        <img src="/images/entrepop/camila-nogueira.png" alt="Camila Nogueira" loading="lazy" />
+        <div><span>Direção editorial</span><strong>Camila Nogueira</strong><a href="/sobre/">Conheça a redação →</a></div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="footer-bottom"><div class="container"><p>{copyright}</p><p>{footer.disclaimer}</p></div></div>
+</footer>
+
+<style>
+  .footer { background: var(--color-bg-dark); color: #fff; }
+  .footer-cta { background: var(--color-primary); color: #fff; overflow: hidden; padding: 4rem 0; position: relative; }
+  .footer-cta::after { color: rgba(255,255,255,.07); content: 'POP!'; font-family: var(--font-display); font-size: 16rem; line-height: 1; position: absolute; right: -2rem; top: -3.5rem; transform: rotate(-8deg); }
+  .cta-inner { align-items: center; display: grid; gap: 3rem; grid-template-columns: 1fr auto; position: relative; z-index: 1; }
+  .cta-inner > div > span { color: var(--color-warm); font-size: .65rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+  .cta-inner h2 { color: #fff; font-family: var(--font-display); font-size: clamp(2.8rem, 5vw, 5.2rem); letter-spacing: -.06em; line-height: .86; margin: .55rem 0; max-width: 13ch; text-transform: uppercase; }
+  .cta-inner h2 em { color: var(--color-warm); display: block; font-style: normal; }
+  .cta-inner p { color: rgba(255,255,255,.65); font-size: .85rem; }
+  .footer-main { padding: 4.5rem 0; }
+  .footer-grid { align-items: start; display: grid; gap: 4rem; grid-template-columns: 1.1fr 1fr .8fr; }
+  .footer-logo { align-items: center; color: #fff; display: inline-flex; font-family: var(--font-display); font-size: 2.9rem; letter-spacing: -.08em; line-height: 1; text-transform: uppercase; }
+  .footer-logo:hover { color: #fff; }
+  .footer-logo-image { height: 58px; max-width: 310px; object-fit: contain; width: auto; }
+  .footer-logo span { color: var(--color-primary-light); }
+  .footer-logo b { background: var(--color-accent); border-radius: 8px; color: #fff; margin-left: .25rem; padding: .15rem .35rem; transform: rotate(-3deg); }
+  .footer-domain { color: var(--color-warm); font-family: var(--font-mono); font-size: .62rem; margin: 1rem 0; }
+  .footer-about { color: rgba(255,255,255,.58); font-size: .78rem; line-height: 1.7; max-width: 400px; }
+  .footer-social { display: flex; gap: .55rem; margin-top: 1.2rem; }
+  .footer-social a { align-items: center; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; color: #fff; display: flex; height: 40px; justify-content: center; width: 40px; }
+  .footer-social a:hover { background: var(--color-accent); border-color: var(--color-accent); }
+  .footer-links-field { display: grid; gap: 2rem; grid-template-columns: repeat(2, 1fr); }
+  .footer-heading { color: var(--color-warm); font-size: .65rem; font-weight: 900; letter-spacing: .12em; margin-bottom: 1rem; text-transform: uppercase; }
+  .footer-links-field li { margin-bottom: .48rem; }
+  .footer-links-field a { color: rgba(255,255,255,.62); font-size: .75rem; }
+  .footer-links-field a:hover { color: var(--color-accent-light); }
+  .footer-editor { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; display: grid; grid-template-columns: 92px 1fr; overflow: hidden; padding: .7rem; }
+  .footer-editor img { border-radius: 13px; height: 112px; object-fit: cover; width: 92px; }
+  .footer-editor div { padding: .4rem .8rem; }
+  .footer-editor span { color: var(--color-warm); display: block; font-size: .57rem; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+  .footer-editor strong { display: block; font-family: var(--font-heading); font-size: 1rem; margin: .3rem 0 .7rem; }
+  .footer-editor a { color: rgba(255,255,255,.65); font-size: .6rem; text-transform: uppercase; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding: 1.3rem 0; }
+  .footer-bottom .container { align-items: center; display: flex; gap: 2rem; justify-content: space-between; }
+  .footer-bottom p { color: rgba(255,255,255,.38); font-size: .6rem; line-height: 1.5; }
+  .footer-bottom p:last-child { max-width: 560px; text-align: right; }
+  @media (max-width: 980px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-editor { display: none; } }
+  @media (max-width: 700px) { .cta-inner, .footer-grid { grid-template-columns: 1fr; } .footer-links-field { grid-template-columns: 1fr 1fr; } .footer-bottom .container { align-items: flex-start; flex-direction: column; } .footer-bottom p:last-child { text-align: left; } }
+</style>

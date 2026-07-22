@@ -1,0 +1,13 @@
+{
+  "items": [
+    { "label": "Início", "href": "/", "showCategories": false },
+    { "label": "Famosos", "href": "/famosos/", "showCategories": false },
+    { "label": "Geek", "href": "/geek/", "showCategories": false },
+    { "label": "Cinema", "href": "/cinema/", "showCategories": false },
+    { "label": "Séries", "href": "/series/", "showCategories": false },
+    { "label": "Entretenimento", "href": "/entretenimento/", "showCategories": false },
+    { "label": "Vida", "href": "/vida/", "showCategories": false },
+    { "label": "Estilo", "href": "/estilo/", "showCategories": false },
+    { "label": "Saúde", "href": "/saude/", "showCategories": false }
+  ]
+}

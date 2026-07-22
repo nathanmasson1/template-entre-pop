@@ -1,0 +1,14 @@
+{
+  "title": "Termos de Uso",
+  "intro": "Bem-vindo ao Entre Pop (https://entrepop.com.br/). Ao acessar este portal, você concorda com estes Termos de Uso.",
+  "content": [
+    {
+      "title": "1. Uso do conteúdo",
+      "paragraphs": ["Textos, marcas, layouts e materiais publicados pertencem ao Entre Pop ou a seus licenciantes, salvo indicação em contrário."],
+      "items": ["É permitido compartilhar links públicos para nossas páginas.", "Citações curtas devem indicar o Entre Pop e incluir link para a publicação original.", "A reprodução integral depende de autorização."]
+    },
+    { "title": "2. Natureza das informações", "paragraphs": ["O conteúdo tem finalidade jornalística e informativa. Informações podem ser atualizadas à medida que fatos, normas, valores ou condições mudam."] },
+    { "title": "3. Links externos", "paragraphs": ["Links externos levam a serviços de terceiros, cujas políticas, disponibilidade e segurança não são controladas pelo Entre Pop."] },
+    { "title": "4. Contato", "paragraphs": ["E-mail: redacao@entrepop.com.br", "Endereço editorial: Brasil"] }
+  ]
+}

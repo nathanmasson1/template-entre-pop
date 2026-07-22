@@ -1,0 +1,53 @@
+---
+import categoriesRaw from '../data/categories.json';
+
+const categories = categoriesRaw as Array<{ name: string; slug: string; description: string }>;
+const marks: Record<string, string> = {
+  famosos: '★', geek: 'G!', cinema: '▶', series: 'S+', entretenimento: '♫', vida: 'V', estilo: 'E', saude: '+'
+};
+---
+
+<section class="editorias section">
+  <div class="container">
+    <div class="editorias-heading animate-on-scroll">
+      <div><span class="section-label">Escolha o seu assunto</span><h2>Todo mundo tem<br /><em>um lado pop.</em></h2></div>
+      <p>Do tapete vermelho à mesa de RPG, da estreia no cinema ao cuidado de todo dia: entre pela editoria que combina com você.</p>
+    </div>
+
+    <div class="editorias-grid stagger-children animate-on-scroll">
+      {categories.map((category, index) => (
+        <a href={`/${category.slug}/`} class:list={['editoria-card', `tone-${(index % 4) + 1}`, { wide: index === 0 || index === 3 }] }>
+          <span class="editoria-index">{String(index + 1).padStart(2, '0')}</span>
+          <b class="editoria-mark" aria-hidden="true">{marks[category.slug] || '✦'}</b>
+          <div><h3>{category.name}</h3><p>{category.description}</p></div>
+          <span class="editoria-arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .editorias { background: #fff; overflow: hidden; }
+  .editorias::before { color: var(--color-primary-surface); content: 'POP'; font-family: var(--font-display); font-size: 28vw; line-height: .7; position: absolute; right: -3vw; top: 4rem; transform: rotate(-8deg); }
+  .editorias .container { position: relative; }
+  .editorias-heading { align-items: end; display: grid; gap: 4rem; grid-template-columns: 1.15fr .85fr; margin-bottom: 3rem; }
+  .editorias-heading h2 { font-family: var(--font-display); font-size: clamp(3.2rem, 6vw, 6.4rem); letter-spacing: -.07em; line-height: .86; text-transform: uppercase; }
+  .editorias-heading h2 em { color: var(--color-accent); font-style: normal; }
+  .editorias-heading > p { background: var(--color-bg); border-radius: var(--radius-lg); color: var(--color-text-muted); line-height: 1.7; padding: 1.4rem; transform: rotate(1deg); }
+  .editorias-grid { display: grid; gap: .9rem; grid-template-columns: repeat(4, 1fr); }
+  .editoria-card { background: var(--card-bg); border: 1px solid rgba(18,11,36,.09); border-radius: 22px; color: var(--card-text); display: flex; flex-direction: column; min-height: 245px; overflow: hidden; padding: 1.35rem; position: relative; transition: transform var(--transition-base), box-shadow var(--transition-base); }
+  .editoria-card.wide { grid-column: span 2; }
+  .editoria-card:hover { box-shadow: var(--shadow-lg); color: var(--card-text); transform: translateY(-7px) rotate(-1deg); z-index: 1; }
+  .tone-1 { --card-bg: #6d28d9; --card-text: #fff; --mark: #dfff00; }
+  .tone-2 { --card-bg: #ff3d9a; --card-text: #fff; --mark: #fff; }
+  .tone-3 { --card-bg: #dfff00; --card-text: #171126; --mark: #6d28d9; }
+  .tone-4 { --card-bg: #21d4c5; --card-text: #171126; --mark: #ff1f86; }
+  .editoria-index { font-family: var(--font-mono); font-size: .62rem; opacity: .58; }
+  .editoria-mark { color: var(--mark); font-family: var(--font-display); font-size: 3.3rem; line-height: 1; margin: 1.15rem 0 auto; }
+  .editoria-card h3 { color: inherit; font-family: var(--font-display); font-size: 1.55rem; letter-spacing: -.045em; text-transform: uppercase; }
+  .editoria-card p { color: inherit; font-size: .73rem; line-height: 1.5; margin-top: .45rem; max-width: 390px; opacity: .72; }
+  .editoria-arrow { font-size: 1.2rem; position: absolute; right: 1.25rem; top: 1.05rem; }
+  @media (max-width: 960px) { .editorias-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 700px) { .editorias-heading { align-items: start; gap: 1.5rem; grid-template-columns: 1fr; } .editorias-grid { grid-template-columns: 1fr; } .editoria-card.wide { grid-column: auto; } .editoria-card { min-height: 210px; } }
+</style>

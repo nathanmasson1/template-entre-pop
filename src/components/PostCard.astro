@@ -1,0 +1,69 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  image?: string;
+  imageAlt?: string;
+  category: string;
+  slug: string;
+  rating?: number;
+  badge?: string;
+  priceRange?: string;
+}
+
+const { title, description, pubDate, image, imageAlt, category, slug } = Astro.props;
+const categoryLabels: Record<string, string> = {
+  famosos: 'Famosos', geek: 'Geek', cinema: 'Cinema', series: 'Séries',
+  entretenimento: 'Entretenimento', vida: 'Vida', estilo: 'Estilo', saude: 'Saúde',
+};
+const formattedDate = pubDate.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+---
+
+<article class:list={['post-card', `category-${category}`, 'animate-on-scroll']}>
+  <a href={`/${slug}/`} class="post-card-link">
+    <div class="post-card-image">
+      {image
+        ? <img src={image} alt={imageAlt || title} loading="lazy" width="900" height="620" />
+        : <div class="post-card-placeholder"><span>EP</span><small>Entre Pop</small></div>}
+      <span class="post-card-category">{categoryLabels[category] || category}</span>
+      <span class="post-card-arrow" aria-hidden="true">↗</span>
+    </div>
+    <div class="post-card-body">
+      <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+      <h3>{title}</h3>
+      <p>{description}</p>
+      <div class="post-card-footer"><span>Entrar na história</span><b aria-hidden="true">→</b></div>
+    </div>
+  </a>
+</article>
+
+<style>
+  .post-card { --category-color: var(--color-primary); background: #fff; border: 1px solid var(--color-border-light); border-radius: 24px; height: 100%; overflow: hidden; transition: transform var(--transition-base), box-shadow var(--transition-base); }
+  .post-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-7px); }
+  .post-card-link { color: inherit; display: flex; flex-direction: column; height: 100%; }
+  .post-card-link:hover { color: inherit; }
+  .post-card-image { aspect-ratio: 16 / 10; background: var(--category-color); overflow: hidden; position: relative; }
+  .post-card-image::after { background: linear-gradient(180deg, transparent 48%, rgba(18,11,36,.54)); content: ''; inset: 0; position: absolute; }
+  .post-card-image img { height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out-expo); width: 100%; }
+  .post-card:hover img { transform: scale(1.055); }
+  .post-card-placeholder { align-items: center; color: #fff; display: flex; flex-direction: column; height: 100%; justify-content: center; }
+  .post-card-placeholder span { font-family: var(--font-display); font-size: 4.5rem; line-height: 1; }
+  .post-card-placeholder small { font-size: .6rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .post-card-category { background: var(--category-color); border-radius: var(--radius-full); bottom: 1rem; color: #fff; font-size: .62rem; font-weight: 900; left: 1rem; letter-spacing: .09em; padding: .48rem .75rem; position: absolute; text-transform: uppercase; z-index: 1; }
+  .post-card-arrow { align-items: center; background: var(--color-warm); border-radius: 50%; color: var(--color-bg-dark); display: flex; font-size: 1.1rem; height: 40px; justify-content: center; position: absolute; right: 1rem; top: 1rem; width: 40px; z-index: 1; }
+  .post-card-body { display: flex; flex: 1; flex-direction: column; padding: 1.35rem 1.4rem 1.5rem; }
+  .post-card time { color: var(--color-text-faint); font-family: var(--font-mono); font-size: .61rem; text-transform: uppercase; }
+  .post-card h3 { font-size: 1.5rem; line-height: 1.08; margin: .7rem 0; }
+  .post-card-body > p { color: var(--color-text-muted); display: -webkit-box; font-size: .8rem; line-height: 1.62; margin-bottom: 1.15rem; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .post-card-footer { align-items: center; border-top: 1px solid var(--color-border-light); color: var(--category-color); display: flex; font-size: .64rem; font-weight: 900; justify-content: space-between; letter-spacing: .07em; margin-top: auto; padding-top: .9rem; text-transform: uppercase; }
+  .post-card-footer b { font-size: 1rem; }
+  .category-famosos { --category-color: #ff3d9a; }
+  .category-geek { --category-color: #6d28d9; }
+  .category-cinema { --category-color: #171126; }
+  .category-series { --category-color: #0c8d89; }
+  .category-entretenimento { --category-color: #df5c00; }
+  .category-vida { --category-color: #8f4fa9; }
+  .category-estilo { --category-color: #da206f; }
+  .category-saude { --category-color: #27864e; }
+</style>

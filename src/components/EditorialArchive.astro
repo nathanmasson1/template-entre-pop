@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from './PostCard.astro';
+import { getCollection } from 'astro:content';
+import { isPostPublic } from '../lib/postVisibility';
+import categoriesRaw from '../data/categories.json';
+
+interface Props { category?: string; }
+const selectedSlug = Astro.props.category || '';
+const categories = categoriesRaw as Array<{ name: string; slug: string; description: string }>;
+const selectedCategory = categories.find((item) => item.slug === selectedSlug);
+const categoryName = selectedCategory?.name || 'Matérias';
+const pageDescription = selectedCategory?.description || 'Notícias, tendências e boas histórias no ritmo da cultura pop.';
+const posts = (await getCollection('blog', ({ data }) => isPostPublic(data) && (!selectedSlug || data.category === selectedSlug)))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const categoryMark: Record<string, string> = { famosos: '★', geek: 'G!', cinema: '▶', series: 'S+', entretenimento: '♫', vida: 'V', estilo: 'E', saude: '+' };
+---
+
+<BaseLayout title={categoryName} description={pageDescription}>
+  <section class={`archive-hero archive-${selectedSlug}`}>
+    <div class="archive-shape" aria-hidden="true">{categoryMark[selectedSlug] || 'EP!'}</div>
+    <div class="container archive-inner">
+      <span class="archive-kicker">Entre Pop apresenta</span>
+      <h1>{categoryName}</h1>
+      <p>{pageDescription}</p>
+      <b>{posts.length} {posts.length === 1 ? 'matéria publicada' : 'matérias publicadas'}</b>
+    </div>
+  </section>
+
+  <section class="archive-posts section">
+    <div class="container">
+      <nav class="category-tabs" aria-label="Editorias da Entre Pop">
+        <a href="/blog/" class:list={['category-tab', { active: !selectedSlug }]}>Tudo</a>
+        {categories.map((category) => <a href={`/${category.slug}/`} class:list={['category-tab', { active: selectedSlug === category.slug }]}>{category.name}</a>)}
+      </nav>
+
+      {posts.length > 0 ? (
+        <div class="archive-grid">
+          {posts.map((post) => (
+            <PostCard title={post.data.title} description={post.data.description} pubDate={post.data.pubDate} image={post.data.image} imageAlt={post.data.imageAlt} category={post.data.category} slug={post.id} />
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state"><span>Em breve</span><strong>Esta editoria está aquecendo os motores.</strong><p>Novas matérias estão em produção. Enquanto isso, explore os outros assuntos da Entre Pop.</p><a href="/blog/">Ver todas as matérias →</a></div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .archive-hero { background: linear-gradient(125deg, var(--color-bg-dark), var(--color-primary-medium)); color: #fff; overflow: hidden; padding: calc(var(--navbar-height) + 5rem) 0 5rem; position: relative; }
+  .archive-hero::after { background-image: radial-gradient(rgba(255,255,255,.13) 1px, transparent 1px); background-size: 21px 21px; content: ''; inset: 0; opacity: .4; position: absolute; }
+  .archive-shape { color: var(--color-warm); font-family: var(--font-display); font-size: clamp(10rem, 30vw, 30rem); line-height: .7; opacity: .16; position: absolute; right: -3rem; top: 26%; transform: rotate(-8deg); }
+  .archive-inner { position: relative; z-index: 1; }
+  .archive-kicker { color: var(--color-warm); font-family: var(--font-mono); font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .archive-hero h1 { color: #fff; font-family: var(--font-display); font-size: clamp(4.5rem, 11vw, 10rem); letter-spacing: -.08em; line-height: .82; margin: .9rem 0 1.3rem; text-transform: uppercase; }
+  .archive-hero p { border-left: 5px solid var(--color-accent); color: rgba(255,255,255,.72); line-height: 1.7; max-width: 650px; padding-left: 1.2rem; }
+  .archive-hero b { color: var(--color-primary-lighter); display: block; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .1em; margin-top: 1.5rem; text-transform: uppercase; }
+  .archive-posts { background: var(--color-bg); }
+  .category-tabs { background: #fff; border-radius: var(--radius-full); box-shadow: var(--shadow-sm); display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: 2.5rem; padding: .5rem; }
+  .category-tab { border-radius: var(--radius-full); color: var(--color-text-secondary); font-size: .66rem; font-weight: 900; letter-spacing: .06em; padding: .65rem .85rem; text-transform: uppercase; }
+  .category-tab:hover, .category-tab.active { background: var(--color-primary); color: #fff; }
+  .archive-grid { display: grid; gap: 1.3rem; grid-template-columns: repeat(3, 1fr); }
+  .empty-state { background: #fff; border-radius: var(--radius-xl); border-top: 8px solid var(--color-warm); padding: 3rem; }
+  .empty-state span { color: var(--color-accent); font-size: .65rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  .empty-state strong { display: block; font-family: var(--font-heading); font-size: 1.7rem; margin-top: .5rem; }
+  .empty-state p { color: var(--color-text-muted); margin: .5rem 0 1rem; }
+  .empty-state a { color: var(--color-primary); font-size: .7rem; font-weight: 900; text-transform: uppercase; }
+  .archive-famosos { background: linear-gradient(125deg, #301024, #aa155b); }
+  .archive-geek { background: linear-gradient(125deg, #120b24, #5b21b6); }
+  .archive-cinema { background: linear-gradient(125deg, #07070b, #302b48); }
+  .archive-series { background: linear-gradient(125deg, #092d2f, #0c8d89); }
+  .archive-entretenimento { background: linear-gradient(125deg, #3e1606, #ba4500); }
+  .archive-saude { background: linear-gradient(125deg, #0d2b1b, #237a47); }
+  @media (max-width: 960px) { .archive-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .archive-grid { grid-template-columns: 1fr; } .archive-hero { padding-bottom: 3.5rem; } .category-tabs { border-radius: 20px; } }
+</style>
